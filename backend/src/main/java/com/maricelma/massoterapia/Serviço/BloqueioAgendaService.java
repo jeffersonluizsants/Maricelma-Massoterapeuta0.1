@@ -36,6 +36,7 @@ public class BloqueioAgendaService {
         var block = bloqueioRepository.findBloqueioConflitantes(inicio,fim);
         return !block.isEmpty();
     }
+    @Transactional(readOnly = true)
     public List<DadosDetalhamentoBloqueioDTO> listar(){
 
         return bloqueioRepository.findAll()

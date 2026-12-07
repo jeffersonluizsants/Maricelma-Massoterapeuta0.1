@@ -103,7 +103,7 @@ public class AgendamentoService {
 
     @Transactional
     public DadosDetalhamentoAgendamentoDTO concluirAtendimento(Long id){
-        var agendamento = agendamentoRepository.findById(id)
+        var agendamento = agendamentoRepository.buscarComRelacionamentos(id)
                 .orElseThrow(() -> new IllegalArgumentException("Agendamento não encontrado"));
         if (agendamento.getStatus() != Agendamento.StatusAgendamento.AGENDADO){
             throw new IllegalStateException("Apenas agendamentos no status AGENDADO podem ser concluídos. ");
@@ -120,7 +120,7 @@ public class AgendamentoService {
     }
     @Transactional
     public DadosDetalhamentoAgendamentoDTO cancelarAgendamento(Long id){
-        var agendamento = agendamentoRepository.findById(id)
+        var agendamento = agendamentoRepository.buscarComRelacionamentos(id)
                 .orElseThrow(() -> new IllegalArgumentException("Agendamento não encontrado"));
 
         agendamento.setStatus(Agendamento.StatusAgendamento.CANCELADO);
@@ -128,8 +128,9 @@ public class AgendamentoService {
 
         return new DadosDetalhamentoAgendamentoDTO(agendamento);
     }
+    @Transactional(readOnly = true)
     public List<DadosDetalhamentoAgendamentoDTO> listar(){
-        return agendamentoRepository.findAll()
+        return agendamentoRepository.listarComRelacionamentos()
                 .stream()
                 .map(DadosDetalhamentoAgendamentoDTO::new)
                 .toList();
@@ -139,6 +140,7 @@ public class AgendamentoService {
      * Horários já ocupados do cliente no dia, considerando a duração de cada
      * serviço. Usado pela interface para evitar agendamentos sobrepostos.
      */
+    @Transactional(readOnly = true)
     public List<DadosHorarioOcupadoDTO> listarHorariosOcupados(Long clienteId, LocalDate dia) {
         return agendamentoRepository.findAtivosDoClienteNoDia(clienteId, dia)
                 .stream()

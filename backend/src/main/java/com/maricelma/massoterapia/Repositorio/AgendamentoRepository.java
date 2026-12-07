@@ -12,6 +12,29 @@ import java.util.List;
 
 public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> {
 
+    /**
+     * Carrega os agendamentos com cliente e serviço já inicializados,
+     * evitando LazyInitializationException fora da sessão.
+     */
+    @Query("""
+        SELECT a FROM Agendamento a
+        JOIN FETCH a.cliente
+        JOIN FETCH a.servico
+        ORDER BY a.dataHora
+        """)
+    List<Agendamento> listarComRelacionamentos();
+
+    /**
+     * Carrega um agendamento com cliente e serviço inicializados.
+     */
+    @Query("""
+        SELECT a FROM Agendamento a
+        JOIN FETCH a.cliente
+        JOIN FETCH a.servico
+        WHERE a.id = :id
+        """)
+    java.util.Optional<Agendamento> buscarComRelacionamentos(@Param("id") Long id);
+
     @Query(value = """
         SELECT a.* FROM agendamento a
         JOIN servicos s ON s.id = a.servico_id

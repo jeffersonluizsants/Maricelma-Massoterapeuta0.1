@@ -37,6 +37,7 @@ public class FinanceiroService {
         return new DadosDetalhamentoDespesasDTO(despesas);
     }
 
+    @Transactional(readOnly = true)
     public List<DadosDetalhamentoDespesasDTO> listarDespesas(){
         return despesasRepository.findAll()
                 .stream()

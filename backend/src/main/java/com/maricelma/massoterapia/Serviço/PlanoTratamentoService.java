@@ -41,6 +41,7 @@ public class PlanoTratamentoService {
         planoTratamentoRepository.save(plano);
         return new DadosDetalhamentoPlanoDTO(plano);
     }
+    @Transactional(readOnly = true)
     public List<DadosDetalhamentoPlanoDTO> listarPorCliente(Long clientId){
         return planoTratamentoRepository.findByClienteId(clientId)
                 .stream()
