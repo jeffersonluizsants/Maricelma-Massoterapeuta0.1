@@ -18,9 +18,12 @@ public class CorsConfigurations {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuracao = new CorsConfiguration();
-        configuracao.setAllowedOriginPatterns(
-                List.of(origensPermitidas.split(",")).stream().map(String::trim).toList()
+        java.util.List<String> padroes = new java.util.ArrayList<>(
+                List.of(origensPermitidas.split(",")).stream().map(String::trim).filter(s -> !s.isEmpty()).toList()
         );
+        // Mesma origem (Vercel Services): o navegador envia o domínio público do site.
+        padroes.add("https://*.vercel.app");
+        configuracao.setAllowedOriginPatterns(padroes);
         configuracao.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuracao.setAllowedHeaders(List.of("*"));
         configuracao.setExposedHeaders(List.of("Authorization"));
