@@ -1,14 +1,22 @@
-FROM maven:3.9.6-eclipse-temurin-17 AS build
+# ---- Build ----
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
-RUN mvn dependency:go-offline
+RUN mvn -B -q dependency:go-offline
 COPY src ./src
-RUN mvn package -DskipTests
+RUN mvn -B -q clean package -DskipTests
 
-FROM eclipse-temurin:17-jre-alpine
+# ---- Runtime ----
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
+
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring
+
 COPY --from=build /app/target/*.jar app.jar
 
+ENV PORT=8080
+ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75 -Dserver.port=${PORT} -jar app.jar"]

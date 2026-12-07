@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,9 @@ public class AutenticacaoService implements UserDetailsService {
     private final PasswordResetTokenRepository tokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
+
+    @Value("${app.security.expor-token-recuperacao:false}")
+    private boolean exporTokenRecuperacao;
 
 
     public AutenticacaoService(UsuarioRepository usuarioRepository, PasswordResetTokenRepository tokenRepository,PasswordEncoder passwordEncoder, EmailService emailService) {
@@ -36,25 +40,29 @@ public class AutenticacaoService implements UserDetailsService {
     }
 
     @Transactional
-    public void solicitarRecuperacaoSenha(String email){
+    public String solicitarRecuperacaoSenha(String email){
         var userDetails = usuarioRepository.findByEmail(email);
-        if (userDetails instanceof Usuario usuario){
-            tokenRepository.deleteByUsuario(usuario);
-
-            String token = UUID.randomUUID().toString();
-            var resetToken = new PasswordResetToken();
-            resetToken.setToken(token);
-            resetToken.setUsuario(usuario);
-            resetToken.setDataExpiracao(LocalDateTime.now().plusMinutes(30));
-
-            tokenRepository.save(resetToken);
-
-            try {
-                emailService.enviarEmailRecuperacao(email, token);
-            }catch (Exception e){
-                System.out.println("TOKEN DE RECUPERAÇÃO GERADO (Log de Dev): " + token);
-            }
+        if (!(userDetails instanceof Usuario usuario)){
+            return null;
         }
+
+        tokenRepository.deleteByUsuario(usuario);
+
+        String token = UUID.randomUUID().toString();
+        var resetToken = new PasswordResetToken();
+        resetToken.setToken(token);
+        resetToken.setUsuario(usuario);
+        resetToken.setDataExpiracao(LocalDateTime.now().plusMinutes(30));
+
+        tokenRepository.save(resetToken);
+
+        try {
+            emailService.enviarEmailRecuperacao(email, token);
+        } catch (Exception e) {
+            System.out.println("TOKEN DE RECUPERAÇÃO GERADO (Log de Dev): " + token);
+        }
+
+        return exporTokenRecuperacao ? token : null;
     }
 
     @Transactional

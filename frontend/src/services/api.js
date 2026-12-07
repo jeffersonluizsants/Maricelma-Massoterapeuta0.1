@@ -1,8 +1,11 @@
 import axios from 'axios';
 
-const api = axios.create({
-baseURL: 'http://localhost:8080',
-});
+// Em produção o frontend e a API ficam no mesmo domínio (Vercel Services),
+// então "/api" é relativo. Em desenvolvimento aponta para a API local.
+const baseURL =
+    import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8080/api' : '/api');
+
+const api = axios.create({ baseURL });
 
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem("@MaricelmaApp:token");

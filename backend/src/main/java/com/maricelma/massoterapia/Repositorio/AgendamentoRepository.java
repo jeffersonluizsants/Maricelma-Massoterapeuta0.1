@@ -12,15 +12,47 @@ import java.util.List;
 
 public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> {
 
-    @Query("""
-        SELECT a FROM Agendamento a 
-        WHERE a.servico.id = :servicoId 
+    @Query(value = """
+        SELECT a.* FROM agendamento a
+        JOIN servicos s ON s.id = a.servico_id
+        WHERE s.id = :servicoId
         AND a.status = 'AGENDADO'
-        AND (:inicio < FUNCTION('TIMESTAMPADD', MINUTE, a.servico.duracaoMinutos, a.dataHora))
-        AND (:fim > a.dataHora)
-    """)
+        AND :inicio < a.data_hora + (s.duracao_minutos * INTERVAL '1' MINUTE)
+        AND :fim > a.data_hora
+        """, nativeQuery = true)
     List<Agendamento> findConflitosDeHorario(
             @Param("servicoId") Long servicoId,
+            @Param("inicio") LocalDateTime inicio,
+            @Param("fim") LocalDateTime fim
+    );
+
+    /**
+     * Retorna os atendimentos ativos do cliente no dia informado, já com o
+     * horário de término calculado (início + duração do serviço).
+     */
+    @Query(value = """
+        SELECT a.* FROM agendamento a
+        JOIN servicos s ON s.id = a.servico_id
+        WHERE a.cliente_id = :clienteId
+        AND a.status = 'AGENDADO'
+        AND CAST(a.data_hora AS date) = :dia
+        ORDER BY a.data_hora
+        """, nativeQuery = true)
+    List<Agendamento> findAtivosDoClienteNoDia(
+            @Param("clienteId") Long clienteId,
+            @Param("dia") LocalDate dia
+    );
+
+    @Query(value = """
+        SELECT a.* FROM agendamento a
+        JOIN servicos s ON s.id = a.servico_id
+        WHERE a.cliente_id = :clienteId
+        AND a.status = 'AGENDADO'
+        AND :inicio < a.data_hora + (s.duracao_minutos * INTERVAL '1' MINUTE)
+        AND :fim > a.data_hora
+        """, nativeQuery = true)
+    List<Agendamento> findConflitosDoCliente(
+            @Param("clienteId") Long clienteId,
             @Param("inicio") LocalDateTime inicio,
             @Param("fim") LocalDateTime fim
     );
@@ -29,7 +61,7 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
             SELECT COALESCE(SUM(a.servico.valor), 0)
             FROM Agendamento a 
             WHERE a.status = 'REALIZADO'
-            AND CAST(a.dataHora AS localdate) BETWEEN :inicio AND :fim
+            AND CAST(a.dataHora AS date) BETWEEN :inicio AND :fim
             """)
     BigDecimal somarFaturamentoPorPeriodo(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
@@ -37,7 +69,7 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
             SELECT COUNT(a)
             FROM Agendamento a
             WHERE a.status = :status
-            AND CAST(a.dataHora AS localdate) BETWEEN :inicio AND :fim
+            AND CAST(a.dataHora AS date) BETWEEN :inicio AND :fim
             """)
     Integer contarPorStatusEPeriodo(@Param("status") Agendamento.StatusAgendamento status, @Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 }

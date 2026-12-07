@@ -1,7 +1,8 @@
 import { useState } from "react";
 import {Link, useNavigate} from "react-router-dom";
 import {User,Mail,Phone,ArrowLeft,AlertCircle,Sparkles,Lock as LockIcon } from "lucide-react";
-import  api  from "../services/api";
+import api from "../services/api";
+import { extrairMensagemErro } from "../utils/formatadores";
 
 export function Cadastro() {
     const [nome, setNome] = useState("");
@@ -27,17 +28,15 @@ export function Cadastro() {
         }
 
         try {
-            await api.post("/login/cadastar", {
+            await api.post("/login/cadastrar", {
                 nome,
                 email,
                 senha,
-                telefone,
-                role: 'CLIENTE'
             });
 
-            navigate('/login'); {state : {message: "Cadastro realizado com sucesso! Faça login para continuar."}};
+            navigate("/login", { state: { message: "Cadastro realizado com sucesso! Faça login para continuar." } });
         } catch (error) {
-            setErro("Erro ao cadastrar usuário. Tente novamente.");
+            setErro(extrairMensagemErro(error, "Erro ao cadastrar usuário. Tente novamente."));
         } finally {
             setLoading(false);
         }

@@ -1,7 +1,9 @@
 import { useState, useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
-import { Lock, Mail, AlertCircle, Sparkles, UserPlus} from "lucide-react";
+import { Lock, Mail, AlertCircle, Sparkles, UserPlus } from "lucide-react";
+import { homeDoUsuario } from "../routes/roles";
+import { extrairMensagemErro } from "../utils/formatadores";
 
 export function Login() {
     const [email, setEmail] = useState("");
@@ -18,11 +20,11 @@ export function Login() {
         setLoading(true);
 
         try {
-            await login(email, senha);
-            navigate("/dashboard");
-        }catch (err) {
-            setError("Email ou senha inválidos");
-        }finally {
+            const userData = await login(email, senha);
+            navigate(homeDoUsuario(userData?.role));
+        } catch (err) {
+            setError(extrairMensagemErro(err, "Email ou senha inválidos"));
+        } finally {
             setLoading(false);
         }
     }

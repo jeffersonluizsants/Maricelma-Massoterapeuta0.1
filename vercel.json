@@ -1,0 +1,18 @@
+{
+  "services": {
+    "api": {
+      "runtime": "container",
+      "root": "backend/",
+      "entrypoint": "Dockerfile"
+    },
+    "web": {
+      "runtime": "container",
+      "root": "frontend/",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

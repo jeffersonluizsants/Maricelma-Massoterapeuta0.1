@@ -14,7 +14,7 @@ public interface DespesasRepository extends JpaRepository<Despesas, Long> {
 
     @Query("""
             SELECT COALESCE(SUM(d.valor), 0)
-            FROM Despesa d
+            FROM Despesas d
             WHERE d.dataPagamento BETWEEN :inicio AND :fim
             """)
     BigDecimal somarDespesasPorPeriodo(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);

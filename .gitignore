@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+__pycache__/
+*.pyc
+
+# Builds
+dist/
+build/
+target/
+*.jar
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testes
+coverage/

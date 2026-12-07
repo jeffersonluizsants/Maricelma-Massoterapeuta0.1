@@ -1,24 +1,45 @@
-import {Routes, Route, Navigate} from 'react-router-dom';
-import {PrivateRoute} from './privateRoute';
+import { useEffect } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { PrivateRoute } from "./privateRoute";
 
-import { Login }from '../pages/login';
-import { EsqueciSenha } from '../pages/EsqueciSenha';
-import { Dashboard } from '../pages/dashboard';
-import { Cadastro } from '../pages/Cadastro';
+import { Login } from "../pages/Login";
+import { EsqueciSenha } from "../pages/EsqueciSenha";
+import { RedefinirSenha } from "../pages/RedefinirSenha";
+import { Cadastro } from "../pages/Cadastro";
+import { PainelAdmin } from "../pages/PainelAdmin";
+import { PainelCliente } from "../pages/PainelCliente";
+import { PainelProfissional } from "../pages/PainelProfissional";
+
 export function AppRoutes() {
+    useEffect(() => {
+        document.title = "Maricelma Massoterapia";
+    }, []);
+
     return (
         <Routes>
-            {/* Rotas Públicas */}
+            {/* Rotas públicas */}
             <Route path="/login" element={<Login />} />
             <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+            <Route path="/redefinir-senha" element={<RedefinirSenha />} />
             <Route path="/cadastro" element={<Cadastro />} />
 
-            {/* Rotas Protegidas */}
-            <Route element={<PrivateRoute />}>
-                <Route path="/dashboard" element={<Dashboard />} />
+            {/* Área do cliente */}
+            <Route element={<PrivateRoute allowedRoles={["CLIENTE", "ADMIN"]} />}>
+                <Route path="/cliente" element={<PainelCliente />} />
             </Route>
 
-            {/* Redirecionamento Padrão */}
+            {/* Área do profissional */}
+            <Route element={<PrivateRoute allowedRoles={["PROFISSIONAL", "ADMIN"]} />}>
+                <Route path="/profissional" element={<PainelProfissional />} />
+            </Route>
+
+            {/* Área administrativa */}
+            <Route element={<PrivateRoute allowedRoles={["ADMIN"]} />}>
+                <Route path="/admin" element={<PainelAdmin />} />
+            </Route>
+
+            {/* Redirecionamento padrão */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
     );
