@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+/* Tema escuro controlado pela classe .dark (e não pela preferência do sistema) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================================
    Identidade visual — Maricelma Ribeiro Massoterapeuta
    Vinho profundo (logo), rosa empoeirado (pétalas) e neutros quentes.
+   O tema escuro usa "noite" (marrom-vinho profundo) para manter a marca.
    ========================================================================== */
 @theme {
   --color-wine-50: #fbf5f7;
@@ -27,6 +31,13 @@
   --color-blush-700: #8f4b67;
   --color-blush-800: #763e56;
   --color-blush-900: #63354a;
+
+  /* Superfícies do tema escuro */
+  --color-noite-950: #120d10;
+  --color-noite-900: #1b1317;
+  --color-noite-800: #251a20;
+  --color-noite-700: #34252c;
+  --color-noite-600: #45323b;
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
@@ -55,4 +66,180 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-stone-800);
   -webkit-box-shadow: 0 0 0 1000px #fff inset;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   Tema escuro
+   As telas usam utilitários claros do Tailwind; aqui eles são remapeados para
+   a paleta escura da marca, sem duplicar classes em cada componente.
+   ========================================================================== */
+.dark body {
+  background-color: var(--color-noite-950);
+  color: var(--color-stone-200);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-stone-100);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-noite-900) inset;
+}
+
+/* Superfícies */
+.dark .bg-white {
+  background-color: var(--color-noite-900);
+}
+.dark .bg-white\/90 {
+  background-color: color-mix(in srgb, var(--color-noite-900) 88%, transparent);
+}
+.dark .bg-white\/85 {
+  background-color: color-mix(in srgb, var(--color-noite-900) 86%, transparent);
+}
+.dark .bg-white\/80 {
+  background-color: color-mix(in srgb, var(--color-noite-900) 82%, transparent);
+}
+.dark .bg-stone-50,
+.dark .bg-stone-100 {
+  background-color: var(--color-noite-950);
+}
+.dark .bg-stone-50\/60 {
+  background-color: color-mix(in srgb, var(--color-noite-900) 60%, transparent);
+}
+.dark .bg-stone-200 {
+  background-color: var(--color-noite-800);
+}
+
+/* Texto */
+.dark .text-stone-900,
+.dark .text-stone-800 {
+  color: var(--color-stone-100);
+}
+.dark .text-stone-700 {
+  color: var(--color-stone-200);
+}
+.dark .text-stone-600 {
+  color: var(--color-stone-300);
+}
+.dark .text-stone-500 {
+  color: var(--color-stone-400);
+}
+.dark .text-stone-400 {
+  color: var(--color-stone-500);
+}
+
+/* Bordas e divisores */
+.dark .border-stone-100 {
+  border-color: var(--color-noite-800);
+}
+.dark .border-stone-200 {
+  border-color: var(--color-noite-700);
+}
+.dark .border-stone-300 {
+  border-color: var(--color-noite-600);
+}
+.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--color-noite-800);
+}
+.dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--color-noite-700);
+}
+.dark .border-slate-300 {
+  border-color: var(--color-noite-600);
+}
+
+/* Tons vinho/rosa suaves */
+.dark .bg-wine-50 {
+  background-color: color-mix(in srgb, var(--color-wine-700) 26%, transparent);
+}
+.dark .bg-wine-100 {
+  background-color: color-mix(in srgb, var(--color-wine-700) 34%, transparent);
+}
+.dark .bg-blush-50 {
+  background-color: color-mix(in srgb, var(--color-wine-700) 22%, transparent);
+}
+.dark .bg-blush-100 {
+  background-color: color-mix(in srgb, var(--color-wine-700) 30%, transparent);
+}
+.dark .bg-blush-200\/40 {
+  background-color: color-mix(in srgb, var(--color-wine-600) 24%, transparent);
+}
+.dark .hover\:bg-wine-50:hover {
+  background-color: color-mix(in srgb, var(--color-wine-700) 34%, transparent);
+}
+.dark .text-wine-600,
+.dark .text-wine-700,
+.dark .text-wine-800 {
+  color: var(--color-blush-300);
+}
+.dark .text-wine-900 {
+  color: var(--color-blush-200);
+}
+.dark .border-wine-200 {
+  border-color: color-mix(in srgb, var(--color-wine-500) 50%, transparent);
+}
+.dark .ring-wine-200 {
+  --tw-ring-color: color-mix(in srgb, var(--color-wine-500) 50%, transparent);
+}
+.dark .hover\:text-wine-700:hover,
+.dark .hover\:text-wine-800:hover {
+  color: var(--color-blush-200);
+}
+
+/* Estados: erro, alerta e sucesso */
+.dark .bg-red-50 {
+  background-color: color-mix(in srgb, #ef4444 18%, transparent);
+}
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: #fca5a5;
+}
+.dark .border-red-200 {
+  border-color: color-mix(in srgb, #ef4444 40%, transparent);
+}
+.dark .bg-amber-50 {
+  background-color: color-mix(in srgb, #f59e0b 16%, transparent);
+}
+.dark .text-amber-700,
+.dark .text-amber-600 {
+  color: #fcd34d;
+}
+.dark .border-amber-200 {
+  border-color: color-mix(in srgb, #f59e0b 38%, transparent);
+}
+.dark .ring-amber-200 {
+  --tw-ring-color: color-mix(in srgb, #f59e0b 38%, transparent);
+}
+.dark .bg-emerald-50 {
+  background-color: color-mix(in srgb, #10b981 18%, transparent);
+}
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+.dark .border-emerald-200 {
+  border-color: color-mix(in srgb, #10b981 38%, transparent);
+}
+
+/* Barra de progresso e trilhos */
+.dark .bg-wine-500 {
+  background-color: var(--color-wine-400);
+}
+
+/* Gradientes da home */
+.dark .from-blush-50 {
+  --tw-gradient-from: var(--color-noite-900);
+}
+.dark .via-white {
+  --tw-gradient-via: var(--color-noite-950);
+}
+.dark .to-stone-50 {
+  --tw-gradient-to: var(--color-noite-950);
+}
+.dark .from-blush-50.to-white {
+  --tw-gradient-from: var(--color-noite-900);
+  --tw-gradient-to: var(--color-noite-800);
 }

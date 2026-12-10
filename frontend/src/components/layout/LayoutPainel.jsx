@@ -3,6 +3,7 @@ import { LogOut } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { iniciais } from "../../utils/formatadores";
 import { Logotipo } from "../brand/Logo";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 export function LayoutPainel({ titulo, subtitulo, abas, abaAtiva, onSelecionarAba, children }) {
     const { user, logout } = useAuth();
@@ -25,6 +26,7 @@ export function LayoutPainel({ titulo, subtitulo, abas, abaAtiva, onSelecionarAb
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-3">
+                        <ThemeToggle />
                         <div className="hidden text-right sm:block">
                             <p className="text-sm font-medium text-stone-800">{user?.nome || "Usuário"}</p>
                             <p className="text-xs text-stone-500">{user?.email || user?.role}</p>

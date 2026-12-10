@@ -1,10 +1,12 @@
 import { useState, useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, Navigate } from "react-router-dom";
 import { Lock, Mail, AlertCircle, UserPlus, ArrowLeft } from "lucide-react";
 import { homeDoUsuario } from "../routes/roles";
 import { extrairMensagemErro } from "../utils/formatadores";
 import { Logotipo } from "../components/brand/Logo";
+
+import { ThemeToggle } from "../components/ui/ThemeToggle";
 
 export function Login() {
     const [email, setEmail] = useState("");
@@ -12,8 +14,13 @@ export function Login() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const { login } = useContext(AuthContext);
+    const { login, authenticated, user } = useContext(AuthContext);
     const navigate = useNavigate();
+
+    // Quem já está logado e clica em "Login" vai direto para o seu painel.
+    if (authenticated) {
+        return <Navigate to={homeDoUsuario(user?.role)} replace />;
+    }
 
     async function handleLogin(e) {
         e.preventDefault();
@@ -31,7 +38,10 @@ export function Login() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-stone-100 p-4">
+        <div className="relative min-h-screen flex items-center justify-center bg-stone-100 p-4">
+            <div className="absolute right-4 top-4">
+                <ThemeToggle />
+            </div>
             <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 space-y-6 border border-stone-200">
             <Link
                 to="/"

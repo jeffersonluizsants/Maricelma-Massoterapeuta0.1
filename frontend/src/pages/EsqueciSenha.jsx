@@ -5,6 +5,8 @@ import api from "../services/api";
 import { extrairMensagemErro } from "../utils/formatadores";
 import { Logotipo } from "../components/brand/Logo";
 
+import { ThemeToggle } from "../components/ui/ThemeToggle";
+
 export function EsqueciSenha() {
     const [email, setEmail] = useState("");
     const [sucesso, setSucesso] = useState(false);
@@ -29,7 +31,10 @@ export function EsqueciSenha() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-stone-100 p-4">
+        <div className="relative min-h-screen flex items-center justify-center bg-stone-100 p-4">
+            <div className="absolute right-4 top-4">
+                <ThemeToggle />
+            </div>
             <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 space-y-6 border border-stone-200">
                 <Link
                     to="/login"

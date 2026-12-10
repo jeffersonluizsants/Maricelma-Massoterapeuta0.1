@@ -14,13 +14,12 @@ import {
 } from "lucide-react";
 import api from "../services/api";
 import { Logotipo, MarcaLogo } from "../components/brand/Logo";
-import { useAuth } from "../hooks/useAuth";
-import { homeDoUsuario } from "../routes/roles";
 import { formatarMoeda } from "../utils/formatadores";
 import {
     CLASSE_BOTAO_PRIMARIO,
     CLASSE_BOTAO_SECUNDARIO,
 } from "../components/ui/estilos";
+import { ThemeToggle } from "../components/ui/ThemeToggle";
 
 const BENEFICIOS = [
     {
@@ -55,7 +54,6 @@ const WHATSAPP = import.meta.env.VITE_WHATSAPP;
 const ANO_ATUAL = new Date().getFullYear();
 
 export function Home() {
-    const { user, authenticated } = useAuth();
     const [servicos, setServicos] = useState([]);
     const [menuAberto, setMenuAberto] = useState(false);
 
@@ -77,8 +75,6 @@ export function Home() {
         };
     }, []);
 
-    const destinoPainel = authenticated ? homeDoUsuario(user?.role) : "/login";
-    const rotuloPainel = authenticated ? "Meu painel" : "Entrar";
 
     return (
         <div className="min-h-screen bg-white">
@@ -96,9 +92,10 @@ export function Home() {
                     </nav>
 
                     <div className="flex items-center gap-2">
-                        <Link to={destinoPainel} className={`${CLASSE_BOTAO_PRIMARIO} hidden sm:inline-flex`}>
+                        <ThemeToggle />
+                        <Link to="/login" className={`${CLASSE_BOTAO_PRIMARIO} hidden sm:inline-flex`}>
                             <LogIn className="h-4 w-4" />
-                            {rotuloPainel}
+                            Login
                         </Link>
                         <button
                             type="button"
@@ -118,9 +115,9 @@ export function Home() {
                             <a href="#sobre" onClick={() => setMenuAberto(false)} className="rounded-lg px-3 py-2 hover:bg-stone-50">Sobre</a>
                             <a href="#como-funciona" onClick={() => setMenuAberto(false)} className="rounded-lg px-3 py-2 hover:bg-stone-50">Como funciona</a>
                             <a href="#contato" onClick={() => setMenuAberto(false)} className="rounded-lg px-3 py-2 hover:bg-stone-50">Contato</a>
-                            <Link to={destinoPainel} className={CLASSE_BOTAO_PRIMARIO}>
+                            <Link to="/login" className={CLASSE_BOTAO_PRIMARIO}>
                                 <LogIn className="h-4 w-4" />
-                                {rotuloPainel}
+                                Login
                             </Link>
                         </div>
                     </nav>

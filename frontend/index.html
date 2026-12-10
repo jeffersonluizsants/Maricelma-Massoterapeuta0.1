@@ -15,6 +15,17 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Aplica o tema antes da pintura para evitar "flash" de tela clara.
+      try {
+        var salvo = localStorage.getItem("@MaricelmaApp:theme");
+        var escuro = salvo
+          ? salvo === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (escuro) document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = escuro ? "dark" : "light";
+      } catch (e) {}
+    </script>
     <title>Maricelma Ribeiro • Massoterapeuta</title>
     <link rel="canonical" href="https://maricelma-massoterapia.vercel.app/" />
     <meta property="og:type" content="website" />
