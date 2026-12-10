@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { PrivateRoute } from "./privateRoute";
 
 import { Login } from "../pages/Login";
+import { Home } from "../pages/Home";
 import { EsqueciSenha } from "../pages/EsqueciSenha";
 import { RedefinirSenha } from "../pages/RedefinirSenha";
 import { Cadastro } from "../pages/Cadastro";
@@ -18,6 +19,7 @@ export function AppRoutes() {
     return (
         <Routes>
             {/* Rotas públicas */}
+            <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/esqueci-senha" element={<EsqueciSenha />} />
             <Route path="/redefinir-senha" element={<RedefinirSenha />} />
@@ -39,8 +41,7 @@ export function AppRoutes() {
             </Route>
 
             {/* Redirecionamento padrão */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="*" element={<Home />} />
         </Routes>
     );
 }

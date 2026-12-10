@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
-import { Lock, Mail, AlertCircle, UserPlus } from "lucide-react";
+import { Lock, Mail, AlertCircle, UserPlus, ArrowLeft } from "lucide-react";
 import { homeDoUsuario } from "../routes/roles";
 import { extrairMensagemErro } from "../utils/formatadores";
 import { Logotipo } from "../components/brand/Logo";
@@ -33,6 +33,14 @@ export function Login() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-stone-100 p-4">
             <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 space-y-6 border border-stone-200">
+            <Link
+                to="/"
+                className="inline-flex items-center gap-2 text-sm text-stone-500 transition-colors hover:text-wine-700"
+            >
+                <ArrowLeft className="w-4 h-4" />
+                Voltar ao site
+            </Link>
+
             <div className="text-center space-y-3">
                 <Logotipo className="justify-center" />
                 <p className="text-sm text-stone-500">Faça login para acessar sua área</p>
