@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maricelma-massoterapia.vercel.app/sitemap.xml
