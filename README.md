@@ -1,6 +1,8 @@
-# Maricelma Massoterapia — Sistema de Gestão
+# Maricelma Ribeiro — Massoterapeuta
 
 Sistema web completo para clínica de massoterapia, com três perfis de acesso.
+
+**Identidade visual:** vinho #7D3A50, rosa empoeirado #D9A0B5 e neutros quentes.
 
 ## Link de acesso
 
