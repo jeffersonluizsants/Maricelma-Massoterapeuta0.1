@@ -5,7 +5,7 @@ export function Aviso({ tipo = "sucesso", texto, onFechar }) {
 
     const sucesso = tipo === "sucesso";
     const estilo = sucesso
-        ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+        ? "border-wine-200 bg-wine-50 text-wine-800"
         : "border-red-200 bg-red-50 text-red-700";
 
     return (

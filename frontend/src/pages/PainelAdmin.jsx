@@ -549,8 +549,8 @@ export function PainelAdmin() {
                 <section className="space-y-5">
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                         <div>
-                            <h1 className="text-xl font-bold text-slate-900">Visão geral</h1>
-                            <p className="mt-1 text-sm text-slate-500">
+                            <h1 className="text-xl font-bold text-stone-900">Visão geral</h1>
+                            <p className="mt-1 text-sm text-stone-500">
                                 Período analisado: {formatarData(periodo.inicio)} a {formatarData(periodo.fim)}
                             </p>
                         </div>
@@ -604,8 +604,8 @@ export function PainelAdmin() {
                     <div className="grid gap-5 lg:grid-cols-2">
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-sm font-semibold text-slate-800">Próximos atendimentos</h2>
-                                <span className="text-xs text-slate-500">{proximosAgendamentos.length} em aberto</span>
+                                <h2 className="text-sm font-semibold text-stone-800">Próximos atendimentos</h2>
+                                <span className="text-xs text-stone-500">{proximosAgendamentos.length} em aberto</span>
                             </div>
 
                             {carregando && agendamentos.length === 0 ? (
@@ -617,17 +617,17 @@ export function PainelAdmin() {
                                     descricao="Os próximos atendimentos confirmados aparecerão aqui."
                                 />
                             ) : (
-                                <ul className="divide-y divide-slate-100">
+                                <ul className="divide-y divide-stone-100">
                                     {proximosAgendamentos.map((item) => (
                                         <li key={item.id} className="flex items-center gap-3 py-3">
-                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-50 text-wine-600">
                                                 <Clock className="h-4 w-4" />
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <p className="truncate text-sm font-medium text-slate-800">
+                                                <p className="truncate text-sm font-medium text-stone-800">
                                                     {item.clienteNome}
                                                 </p>
-                                                <p className="truncate text-xs text-slate-500">
+                                                <p className="truncate text-xs text-stone-500">
                                                     {item.servicoNome} · {formatarDataHora(item.dataHora)}
                                                 </p>
                                             </div>
@@ -640,7 +640,7 @@ export function PainelAdmin() {
                             <button
                                 type="button"
                                 onClick={() => setAbaAtiva("agenda")}
-                                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
+                                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-wine-700 transition hover:text-wine-800"
                             >
                                 Gerenciar agenda
                                 <ArrowRight className="h-4 w-4" />
@@ -649,8 +649,8 @@ export function PainelAdmin() {
 
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-sm font-semibold text-slate-800">Clientes recentes</h2>
-                                <span className="text-xs text-slate-500">{clientes.length} cadastrado(s)</span>
+                                <h2 className="text-sm font-semibold text-stone-800">Clientes recentes</h2>
+                                <span className="text-xs text-stone-500">{clientes.length} cadastrado(s)</span>
                             </div>
 
                             {carregando && clientes.length === 0 ? (
@@ -662,15 +662,15 @@ export function PainelAdmin() {
                                     descricao="Cadastre o primeiro cliente na aba Clientes & Planos."
                                 />
                             ) : (
-                                <ul className="divide-y divide-slate-100">
+                                <ul className="divide-y divide-stone-100">
                                     {clientesRecentes.map((cliente) => (
                                         <li key={cliente.id} className="flex items-center gap-3 py-3">
-                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-bold text-stone-600">
                                                 {iniciais(cliente.nome)}
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <p className="truncate text-sm font-medium text-slate-800">{cliente.nome}</p>
-                                                <p className="truncate text-xs text-slate-500">{cliente.email}</p>
+                                                <p className="truncate text-sm font-medium text-stone-800">{cliente.nome}</p>
+                                                <p className="truncate text-xs text-stone-500">{cliente.email}</p>
                                             </div>
                                             <button
                                                 type="button"
@@ -678,7 +678,7 @@ export function PainelAdmin() {
                                                     setAbaAtiva("clientes");
                                                     abrirPlanosDoCliente(cliente.id);
                                                 }}
-                                                className="rounded-lg p-2 text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-600"
+                                                className="rounded-lg p-2 text-stone-400 transition hover:bg-wine-50 hover:text-wine-600"
                                                 aria-label={`Ver planos de ${cliente.nome}`}
                                             >
                                                 <ChevronRight className="h-4 w-4" />
@@ -691,7 +691,7 @@ export function PainelAdmin() {
                             <button
                                 type="button"
                                 onClick={() => setAbaAtiva("clientes")}
-                                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
+                                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-wine-700 transition hover:text-wine-800"
                             >
                                 Gerenciar clientes
                                 <ArrowRight className="h-4 w-4" />
@@ -704,8 +704,8 @@ export function PainelAdmin() {
             {abaAtiva === "servicos" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Gestão de serviços</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Gestão de serviços</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Cadastre os atendimentos oferecidos e defina quais permitem pacote de sessões.
                         </p>
                     </div>
@@ -713,8 +713,8 @@ export function PainelAdmin() {
                     <div className="grid gap-5 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
                         <form onSubmit={handleCriarServico} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <PlusCircle className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Novo serviço</h2>
+                                <PlusCircle className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Novo serviço</h2>
                             </div>
 
                             <div>
@@ -775,20 +775,20 @@ export function PainelAdmin() {
                                 </div>
                             </div>
 
-                            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3">
                                 <input
                                     type="checkbox"
                                     checked={formServico.possuiPlano}
                                     onChange={(evento) =>
                                         setFormServico((atual) => ({ ...atual, possuiPlano: evento.target.checked }))
                                     }
-                                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                                    className="mt-0.5 h-4 w-4 rounded border-stone-300 text-wine-600 focus:ring-wine-500"
                                 />
                                 <span>
-                                    <span className="block text-sm font-medium text-slate-700">
+                                    <span className="block text-sm font-medium text-stone-700">
                                         Permite plano de tratamento
                                     </span>
-                                    <span className="block text-xs text-slate-500">
+                                    <span className="block text-xs text-stone-500">
                                         Habilita a venda de pacotes com múltiplas sessões.
                                     </span>
                                 </span>
@@ -802,13 +802,13 @@ export function PainelAdmin() {
 
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="text-sm font-semibold text-slate-800">Serviços ativos</h2>
+                                <h2 className="text-sm font-semibold text-stone-800">Serviços ativos</h2>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs text-slate-500">{servicos.length} serviço(s)</span>
+                                    <span className="text-xs text-stone-500">{servicos.length} serviço(s)</span>
                                     <button
                                         type="button"
                                         onClick={carregarServicos}
-                                        className="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                                        className="rounded-lg border border-stone-200 p-1.5 text-stone-500 transition hover:bg-stone-50 hover:text-wine-600"
                                         aria-label="Atualizar serviços"
                                     >
                                         <RefreshCw className="h-4 w-4" />
@@ -828,28 +828,28 @@ export function PainelAdmin() {
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
                                         <thead>
-                                            <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                                            <tr className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
                                                 <th className="px-3 py-3 font-semibold">Serviço</th>
                                                 <th className="px-3 py-3 font-semibold">Duração</th>
                                                 <th className="px-3 py-3 font-semibold">Valor</th>
                                                 <th className="px-3 py-3 font-semibold">Pacote</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-100">
+                                        <tbody className="divide-y divide-stone-100">
                                             {servicos.map((servico) => (
-                                                <tr key={servico.id} className="transition hover:bg-slate-50/70">
+                                                <tr key={servico.id} className="transition hover:bg-stone-50/70">
                                                     <td className="px-3 py-3">
-                                                        <p className="font-medium text-slate-800">{servico.nome}</p>
+                                                        <p className="font-medium text-stone-800">{servico.nome}</p>
                                                         {servico.descricao && (
-                                                            <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">
+                                                            <p className="mt-0.5 line-clamp-2 text-xs text-stone-500">
                                                                 {servico.descricao}
                                                             </p>
                                                         )}
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                                                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                                                         {servico.duracaoMinutos} min
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-3 font-semibold text-slate-800">
+                                                    <td className="whitespace-nowrap px-3 py-3 font-semibold text-stone-800">
                                                         {formatarMoeda(servico.valor)}
                                                     </td>
                                                     <td className="px-3 py-3">
@@ -876,8 +876,8 @@ export function PainelAdmin() {
             {abaAtiva === "clientes" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Clientes & planos de tratamento</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Clientes & planos de tratamento</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Cadastre clientes, crie pacotes de sessões e acompanhe o saldo de cada tratamento.
                         </p>
                     </div>
@@ -885,8 +885,8 @@ export function PainelAdmin() {
                     <div className="grid gap-5 xl:grid-cols-2">
                         <form onSubmit={handleCriarCliente} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <Users className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Novo cliente</h2>
+                                <Users className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Novo cliente</h2>
                             </div>
 
                             <div>
@@ -905,7 +905,7 @@ export function PainelAdmin() {
                                 <div>
                                     <label className={CLASSE_LABEL} htmlFor="cliente-telefone">Telefone</label>
                                     <div className="relative">
-                                        <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                                         <input
                                             id="cliente-telefone"
                                             type="tel"
@@ -921,7 +921,7 @@ export function PainelAdmin() {
                                 <div>
                                     <label className={CLASSE_LABEL} htmlFor="cliente-email">E-mail</label>
                                     <div className="relative">
-                                        <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                                         <input
                                             id="cliente-email"
                                             type="email"
@@ -944,8 +944,8 @@ export function PainelAdmin() {
 
                         <form onSubmit={handleCriarPlano} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <Package className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Novo pacote de tratamento</h2>
+                                <Package className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Novo pacote de tratamento</h2>
                             </div>
 
                             <div>
@@ -1025,7 +1025,7 @@ export function PainelAdmin() {
                             </div>
 
                             {valorSugeridoDoPlano !== null && (
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-wine-50 px-3 py-2 text-xs text-wine-700">
                                     <span>
                                         Sugestão: {formatarMoeda(valorSugeridoDoPlano)} ({formPlano.totalSessoes}x{" "}
                                         {formatarMoeda(servicoDoPlano?.valor)})
@@ -1059,14 +1059,14 @@ export function PainelAdmin() {
                     <div className="grid gap-5 xl:grid-cols-2">
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="text-sm font-semibold text-slate-800">Clientes</h2>
-                                <span className="text-xs text-slate-500">
+                                <h2 className="text-sm font-semibold text-stone-800">Clientes</h2>
+                                <span className="text-xs text-stone-500">
                                     {clientesFiltrados.length} de {clientes.length}
                                 </span>
                             </div>
 
                             <div className="relative mb-3">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                                 <input
                                     type="search"
                                     value={buscaClientes}
@@ -1089,30 +1089,30 @@ export function PainelAdmin() {
                                     }
                                 />
                             ) : (
-                                <ul className="max-h-[420px] divide-y divide-slate-100 overflow-y-auto pr-1">
+                                <ul className="max-h-[420px] divide-y divide-stone-100 overflow-y-auto pr-1">
                                     {clientesFiltrados.map((cliente) => {
                                         const selecionado = String(cliente.id) === String(clienteSelecionadoId);
                                         return (
                                             <li
                                                 key={cliente.id}
                                                 className={`flex items-center gap-3 rounded-xl px-2 py-3 transition ${
-                                                    selecionado ? "bg-emerald-50" : "hover:bg-slate-50"
+                                                    selecionado ? "bg-wine-50" : "hover:bg-stone-50"
                                                 }`}
                                             >
-                                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+                                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-bold text-stone-600">
                                                     {iniciais(cliente.nome)}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <p className="truncate text-sm font-medium text-slate-800">{cliente.nome}</p>
-                                                    <p className="truncate text-xs text-slate-500">{cliente.email}</p>
-                                                    <p className="truncate text-xs text-slate-400">
+                                                    <p className="truncate text-sm font-medium text-stone-800">{cliente.nome}</p>
+                                                    <p className="truncate text-xs text-stone-500">{cliente.email}</p>
+                                                    <p className="truncate text-xs text-stone-400">
                                                         {cliente.telefone} · desde {formatarData(cliente.dataCadastro)}
                                                     </p>
                                                 </div>
                                                 <button
                                                     type="button"
                                                     onClick={() => abrirPlanosDoCliente(cliente.id)}
-                                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+                                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-wine-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-wine-700 transition hover:bg-wine-50"
                                                 >
                                                     Planos
                                                     <ChevronRight className="h-3.5 w-3.5" />
@@ -1127,13 +1127,13 @@ export function PainelAdmin() {
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h2 className="text-sm font-semibold text-slate-800">Planos do cliente</h2>
-                                    <p className="text-xs text-slate-500">
+                                    <h2 className="text-sm font-semibold text-stone-800">Planos do cliente</h2>
+                                    <p className="text-xs text-stone-500">
                                         {clienteSelecionado ? clienteSelecionado.nome : "Selecione um cliente na lista ao lado"}
                                     </p>
                                 </div>
                                 {clienteSelecionado && (
-                                    <span className="text-xs text-slate-500">{planosCliente.length} pacote(s)</span>
+                                    <span className="text-xs text-stone-500">{planosCliente.length} pacote(s)</span>
                                 )}
                             </div>
 
@@ -1159,11 +1159,11 @@ export function PainelAdmin() {
                                                 : 0;
                                         const semSaldo = Number(plano.sessoesRestantes) <= 0;
                                         return (
-                                            <li key={plano.id} className="rounded-xl border border-slate-200 p-4">
+                                            <li key={plano.id} className="rounded-xl border border-stone-200 p-4">
                                                 <div className="flex flex-wrap items-start justify-between gap-2">
                                                     <div>
-                                                        <p className="text-sm font-semibold text-slate-800">{plano.servicoNome}</p>
-                                                        <p className="text-xs text-slate-500">
+                                                        <p className="text-sm font-semibold text-stone-800">{plano.servicoNome}</p>
+                                                        <p className="text-xs text-stone-500">
                                                             Início em {formatarData(plano.dataInicio)}
                                                         </p>
                                                     </div>
@@ -1173,17 +1173,17 @@ export function PainelAdmin() {
                                                 </div>
 
                                                 <div className="mt-3">
-                                                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                                                    <div className="h-2 w-full overflow-hidden rounded-full bg-stone-100">
                                                         <div
-                                                            className={`h-full rounded-full ${semSaldo ? "bg-red-400" : "bg-emerald-500"}`}
+                                                            className={`h-full rounded-full ${semSaldo ? "bg-red-400" : "bg-wine-500"}`}
                                                             style={{ width: `${percentual}%` }}
                                                         />
                                                     </div>
-                                                    <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                                                    <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
                                                         <span>
                                                             {usadas} de {plano.totalSessoes} sessão(ões) utilizada(s)
                                                         </span>
-                                                        <span className="font-semibold text-slate-700">
+                                                        <span className="font-semibold text-stone-700">
                                                             {formatarMoeda(plano.valorTotal)}
                                                         </span>
                                                     </div>
@@ -1202,8 +1202,8 @@ export function PainelAdmin() {
                 <section className="space-y-5">
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                         <div>
-                            <h1 className="text-xl font-bold text-slate-900">Agenda da clínica</h1>
-                            <p className="mt-1 text-sm text-slate-500">
+                            <h1 className="text-xl font-bold text-stone-900">Agenda da clínica</h1>
+                            <p className="mt-1 text-sm text-stone-500">
                                 Acompanhe os atendimentos, conclua sessões realizadas e cancele quando necessário.
                             </p>
                         </div>
@@ -1220,8 +1220,8 @@ export function PainelAdmin() {
                     {mostrarFormAgendamento && (
                         <form onSubmit={handleCriarAgendamento} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <CalendarPlus className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Agendar atendimento</h2>
+                                <CalendarPlus className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Agendar atendimento</h2>
                             </div>
 
                             <div className="grid gap-4 md:grid-cols-2">
@@ -1306,7 +1306,7 @@ export function PainelAdmin() {
                                 </div>
                             </div>
 
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-stone-500">
                                 Ao concluir um atendimento vinculado a um plano, uma sessão é abatida automaticamente do
                                 pacote.
                             </p>
@@ -1320,13 +1320,13 @@ export function PainelAdmin() {
 
                     <div className={CLASSE_CARTAO}>
                         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                            <h2 className="text-sm font-semibold text-slate-800">
+                            <h2 className="text-sm font-semibold text-stone-800">
                                 {agendamentosFiltrados.length} agendamento(s)
                             </h2>
 
                             <div className="flex flex-col gap-2 sm:flex-row">
                                 <div className="relative">
-                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                                     <input
                                         type="search"
                                         value={filtroAgenda.busca}
@@ -1383,7 +1383,7 @@ export function PainelAdmin() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                                        <tr className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
                                             <th className="px-3 py-3 font-semibold">Cliente</th>
                                             <th className="px-3 py-3 font-semibold">Serviço</th>
                                             <th className="px-3 py-3 font-semibold">Data / hora</th>
@@ -1392,27 +1392,27 @@ export function PainelAdmin() {
                                             <th className="px-3 py-3 text-right font-semibold">Ações</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-stone-100">
                                         {agendamentosFiltrados.map((agendamento) => {
                                             const estilo =
                                                 ESTILO_STATUS_AGENDAMENTO[agendamento.status] ??
                                                 ESTILO_STATUS_AGENDAMENTO.AGENDADO;
                                             const emAndamento = acaoEmAndamento.startsWith(`${agendamento.id}:`);
                                             return (
-                                                <tr key={agendamento.id} className="transition hover:bg-slate-50/70">
+                                                <tr key={agendamento.id} className="transition hover:bg-stone-50/70">
                                                     <td className="px-3 py-3">
-                                                        <p className="font-medium text-slate-800">{agendamento.clienteNome}</p>
-                                                        <p className="text-xs text-slate-400">#{agendamento.clienteId}</p>
+                                                        <p className="font-medium text-stone-800">{agendamento.clienteNome}</p>
+                                                        <p className="text-xs text-stone-400">#{agendamento.clienteId}</p>
                                                     </td>
-                                                    <td className="px-3 py-3 text-slate-600">{agendamento.servicoNome}</td>
-                                                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                                                    <td className="px-3 py-3 text-stone-600">{agendamento.servicoNome}</td>
+                                                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                                                         {formatarDataHora(agendamento.dataHora)}
                                                     </td>
                                                     <td className="px-3 py-3">
                                                         {agendamento.planoId ? (
                                                             <Etiqueta tom="sky">#{agendamento.planoId}</Etiqueta>
                                                         ) : (
-                                                            <span className="text-xs text-slate-400">Avulso</span>
+                                                            <span className="text-xs text-stone-400">Avulso</span>
                                                         )}
                                                     </td>
                                                     <td className="px-3 py-3">
@@ -1424,7 +1424,7 @@ export function PainelAdmin() {
                                                                 type="button"
                                                                 disabled={agendamento.status !== "AGENDADO" || emAndamento}
                                                                 onClick={() => alterarStatusAgendamento(agendamento.id, "concluir")}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-transparent"
+                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-wine-200 px-2.5 py-1.5 text-xs font-semibold text-wine-700 transition hover:bg-wine-50 disabled:cursor-not-allowed disabled:border-stone-200 disabled:text-stone-300 disabled:hover:bg-transparent"
                                                             >
                                                                 {acaoEmAndamento === `${agendamento.id}:concluir` ? (
                                                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1437,7 +1437,7 @@ export function PainelAdmin() {
                                                                 type="button"
                                                                 disabled={agendamento.status !== "AGENDADO" || emAndamento}
                                                                 onClick={() => alterarStatusAgendamento(agendamento.id, "cancelar")}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-transparent"
+                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:border-stone-200 disabled:text-stone-300 disabled:hover:bg-transparent"
                                                             >
                                                                 {acaoEmAndamento === `${agendamento.id}:cancelar` ? (
                                                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1462,8 +1462,8 @@ export function PainelAdmin() {
             {abaAtiva === "financeiro" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Financeiro</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Financeiro</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Acompanhe o resultado da clínica por período e registre as despesas pagas.
                         </p>
                     </div>
@@ -1536,8 +1536,8 @@ export function PainelAdmin() {
                     <div className="grid gap-5 xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
                         <form onSubmit={handleCriarDespesa} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <Banknote className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Lançar despesa</h2>
+                                <Banknote className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Lançar despesa</h2>
                             </div>
 
                             <div>
@@ -1610,16 +1610,16 @@ export function PainelAdmin() {
 
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="text-sm font-semibold text-slate-800">Despesas registradas</h2>
+                                <h2 className="text-sm font-semibold text-stone-800">Despesas registradas</h2>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-stone-500">
                                         Total:{" "}
-                                        <strong className="text-slate-700">{formatarMoeda(totalDespesasListadas)}</strong>
+                                        <strong className="text-stone-700">{formatarMoeda(totalDespesasListadas)}</strong>
                                     </span>
                                     <button
                                         type="button"
                                         onClick={carregarDespesas}
-                                        className="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                                        className="rounded-lg border border-stone-200 p-1.5 text-stone-500 transition hover:bg-stone-50 hover:text-wine-600"
                                         aria-label="Atualizar despesas"
                                     >
                                         <RefreshCw className="h-4 w-4" />
@@ -1639,23 +1639,23 @@ export function PainelAdmin() {
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
                                         <thead>
-                                            <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                                            <tr className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
                                                 <th className="px-3 py-3 font-semibold">Descrição</th>
                                                 <th className="px-3 py-3 font-semibold">Categoria</th>
                                                 <th className="px-3 py-3 font-semibold">Pagamento</th>
                                                 <th className="px-3 py-3 text-right font-semibold">Valor</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-100">
+                                        <tbody className="divide-y divide-stone-100">
                                             {despesasOrdenadas.map((despesa) => (
-                                                <tr key={despesa.id} className="transition hover:bg-slate-50/70">
-                                                    <td className="px-3 py-3 font-medium text-slate-800">{despesa.descricao}</td>
+                                                <tr key={despesa.id} className="transition hover:bg-stone-50/70">
+                                                    <td className="px-3 py-3 font-medium text-stone-800">{despesa.descricao}</td>
                                                     <td className="px-3 py-3">
                                                         <Etiqueta tom="slate">
                                                             {ROTULO_CATEGORIA_DESPESA[despesa.categoria] ?? despesa.categoria}
                                                         </Etiqueta>
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                                                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                                                         {formatarData(despesa.dataPagamento)}
                                                     </td>
                                                     <td className="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">

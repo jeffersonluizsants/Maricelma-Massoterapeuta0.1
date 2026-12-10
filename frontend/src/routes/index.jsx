@@ -12,7 +12,7 @@ import { PainelProfissional } from "../pages/PainelProfissional";
 
 export function AppRoutes() {
     useEffect(() => {
-        document.title = "Maricelma Massoterapia";
+        document.title = "Maricelma Ribeiro • Massoterapeuta";
     }, []);
 
     return (

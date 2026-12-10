@@ -1,8 +1,39 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Identidade visual — Maricelma Ribeiro Massoterapeuta
+   Vinho profundo (logo), rosa empoeirado (pétalas) e neutros quentes.
+   ========================================================================== */
+@theme {
+  --color-wine-50: #fbf5f7;
+  --color-wine-100: #f7e8ed;
+  --color-wine-200: #efd2dc;
+  --color-wine-300: #e1aebe;
+  --color-wine-400: #cd849b;
+  --color-wine-500: #b45f7a;
+  --color-wine-600: #9a4761;
+  --color-wine-700: #7d3a50;
+  --color-wine-800: #672f42;
+  --color-wine-900: #552838;
+  --color-wine-950: #32151f;
+
+  --color-blush-50: #fdf8fa;
+  --color-blush-100: #faedf2;
+  --color-blush-200: #f4dbe4;
+  --color-blush-300: #e9bfcd;
+  --color-blush-400: #d9a0b5;
+  --color-blush-500: #c67e9a;
+  --color-blush-600: #ad6080;
+  --color-blush-700: #8f4b67;
+  --color-blush-800: #763e56;
+  --color-blush-900: #63354a;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
 body {
   margin: 0;
-  background-color: var(--color-slate-100);
+  background-color: var(--color-stone-100);
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -10,4 +41,18 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--color-wine-200);
+  color: var(--color-wine-900);
+}
+
+/* Mantém os campos com fundo claro quando o navegador preenche automaticamente */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-stone-800);
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  transition: background-color 5000s ease-in-out 0s;
 }

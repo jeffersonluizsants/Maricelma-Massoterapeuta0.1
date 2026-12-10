@@ -27,13 +27,18 @@ public class SecurityFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         var tokenJWT = recuperarToken(request);
         if (tokenJWT != null) {
-            var subject = tokenService.validarToken(tokenJWT);
-            if (!subject.isEmpty()) {
-                var usuario = usuarioRepository.findByEmail(subject);
-                if (usuario != null) {
-                    var autenticacao = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
-                    SecurityContextHolder.getContext().setAuthentication(autenticacao);
+            try {
+                var subject = tokenService.validarToken(tokenJWT);
+                if (!subject.isEmpty()) {
+                    var usuario = usuarioRepository.findByEmail(subject);
+                    if (usuario != null) {
+                        var autenticacao = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
+                        SecurityContextHolder.getContext().setAuthentication(autenticacao);
+                    }
                 }
+            } catch (RuntimeException excecao) {
+                // Token inválido não deve interromper a requisição (ex.: login).
+                SecurityContextHolder.clearContext();
             }
         }
         filterChain.doFilter(request, response);

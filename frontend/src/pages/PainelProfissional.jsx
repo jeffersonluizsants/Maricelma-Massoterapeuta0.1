@@ -389,8 +389,8 @@ export function PainelProfissional() {
             {abaAtiva === "visao" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Visão geral do dia</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Visão geral do dia</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             {hoje.toLocaleDateString("pt-BR", {
                                 weekday: "long",
                                 day: "2-digit",
@@ -438,8 +438,8 @@ export function PainelProfissional() {
                             <div className="grid gap-5 lg:grid-cols-2">
                                 <div className={CLASSE_CARTAO}>
                                     <div className="mb-4 flex items-center justify-between">
-                                        <h2 className="text-sm font-semibold text-slate-800">Próximos atendimentos</h2>
-                                        <span className="text-xs text-slate-500">{proximos.length} pendente(s)</span>
+                                        <h2 className="text-sm font-semibold text-stone-800">Próximos atendimentos</h2>
+                                        <span className="text-xs text-stone-500">{proximos.length} pendente(s)</span>
                                     </div>
 
                                     {proximos.length === 0 ? (
@@ -449,17 +449,17 @@ export function PainelProfissional() {
                                             descricao="Sua agenda está livre no momento."
                                         />
                                     ) : (
-                                        <ul className="divide-y divide-slate-100">
+                                        <ul className="divide-y divide-stone-100">
                                             {proximos.slice(0, 5).map((item) => (
                                                 <li key={item.id} className="flex items-center gap-3 py-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-50 text-wine-600">
                                                         <Clock className="h-4 w-4" />
                                                     </div>
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="truncate text-sm font-medium text-slate-800">
+                                                        <p className="truncate text-sm font-medium text-stone-800">
                                                             {item.clienteNome}
                                                         </p>
-                                                        <p className="truncate text-xs text-slate-500">
+                                                        <p className="truncate text-xs text-stone-500">
                                                             {item.servicoNome} · {formatarDataHora(item.dataHora)}
                                                         </p>
                                                     </div>
@@ -467,7 +467,7 @@ export function PainelProfissional() {
                                                         type="button"
                                                         onClick={() => alterarStatusAgendamento(item.id, "concluir")}
                                                         disabled={acaoEmAndamento === `${item.id}:concluir`}
-                                                        className="shrink-0 rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-60"
+                                                        className="shrink-0 rounded-lg border border-wine-200 px-2.5 py-1.5 text-xs font-semibold text-wine-700 transition hover:bg-wine-50 disabled:opacity-60"
                                                     >
                                                         Concluir
                                                     </button>
@@ -479,7 +479,7 @@ export function PainelProfissional() {
                                     <button
                                         type="button"
                                         onClick={() => setAbaAtiva("agenda")}
-                                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
+                                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-wine-700 transition hover:text-wine-800"
                                     >
                                         Ver agenda completa
                                     </button>
@@ -487,18 +487,18 @@ export function PainelProfissional() {
 
                                 <div className={CLASSE_CARTAO}>
                                     <div className="mb-4 flex items-center justify-between">
-                                        <h2 className="text-sm font-semibold text-slate-800">Base de clientes</h2>
-                                        <span className="text-xs text-slate-500">{clientes.length} cadastrado(s)</span>
+                                        <h2 className="text-sm font-semibold text-stone-800">Base de clientes</h2>
+                                        <span className="text-xs text-stone-500">{clientes.length} cadastrado(s)</span>
                                     </div>
 
                                     {clientes.length === 0 ? (
                                         <EstadoVazio icone={Users} titulo="Nenhum cliente cadastrado" />
                                     ) : (
-                                        <ul className="max-h-[320px] divide-y divide-slate-100 overflow-y-auto pr-1">
+                                        <ul className="max-h-[320px] divide-y divide-stone-100 overflow-y-auto pr-1">
                                             {clientes.slice(0, 6).map((cliente) => (
                                                 <li key={cliente.id} className="py-3">
-                                                    <p className="text-sm font-medium text-slate-800">{cliente.nome}</p>
-                                                    <p className="text-xs text-slate-500">
+                                                    <p className="text-sm font-medium text-stone-800">{cliente.nome}</p>
+                                                    <p className="text-xs text-stone-500">
                                                         {cliente.telefone} · {cliente.email}
                                                     </p>
                                                 </li>
@@ -515,16 +515,16 @@ export function PainelProfissional() {
             {abaAtiva === "agenda" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Agenda de atendimentos</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Agenda de atendimentos</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Conclua sessões realizadas, cancele imprevistos e registre atendimentos manuais.
                         </p>
                     </div>
 
                     <form onSubmit={handleCriarAgendamento} className={`${CLASSE_CARTAO} space-y-4`}>
                         <div className="flex items-center gap-2">
-                            <CalendarPlus className="h-4 w-4 text-emerald-600" />
-                            <h2 className="text-sm font-semibold text-slate-800">Agendar atendimento</h2>
+                            <CalendarPlus className="h-4 w-4 text-wine-600" />
+                            <h2 className="text-sm font-semibold text-stone-800">Agendar atendimento</h2>
                         </div>
 
                         <div className="grid gap-4 md:grid-cols-3">
@@ -589,13 +589,13 @@ export function PainelProfissional() {
 
                     <div className={CLASSE_CARTAO}>
                         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                            <h2 className="text-sm font-semibold text-slate-800">
+                            <h2 className="text-sm font-semibold text-stone-800">
                                 {agendamentosFiltrados.length} atendimento(s)
                             </h2>
 
                             <div className="flex flex-col gap-2 sm:flex-row">
                                 <div className="relative">
-                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                                     <input
                                         type="search"
                                         value={filtroAgenda.busca}
@@ -643,7 +643,7 @@ export function PainelProfissional() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                                        <tr className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
                                             <th className="px-3 py-3 font-semibold">Cliente</th>
                                             <th className="px-3 py-3 font-semibold">Serviço</th>
                                             <th className="px-3 py-3 font-semibold">Data / hora</th>
@@ -651,19 +651,19 @@ export function PainelProfissional() {
                                             <th className="px-3 py-3 text-right font-semibold">Ações</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-stone-100">
                                         {agendamentosFiltrados.map((item) => {
                                             const estilo =
                                                 ESTILO_STATUS_AGENDAMENTO[item.status] ??
                                                 ESTILO_STATUS_AGENDAMENTO.AGENDADO;
                                             const emAndamento = acaoEmAndamento.startsWith(`${item.id}:`);
                                             return (
-                                                <tr key={item.id} className="transition hover:bg-slate-50/70">
-                                                    <td className="px-3 py-3 font-medium text-slate-800">
+                                                <tr key={item.id} className="transition hover:bg-stone-50/70">
+                                                    <td className="px-3 py-3 font-medium text-stone-800">
                                                         {item.clienteNome}
                                                     </td>
-                                                    <td className="px-3 py-3 text-slate-600">{item.servicoNome}</td>
-                                                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                                                    <td className="px-3 py-3 text-stone-600">{item.servicoNome}</td>
+                                                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                                                         {formatarDataHora(item.dataHora)}
                                                     </td>
                                                     <td className="px-3 py-3">
@@ -675,7 +675,7 @@ export function PainelProfissional() {
                                                                 type="button"
                                                                 disabled={item.status !== "AGENDADO" || emAndamento}
                                                                 onClick={() => alterarStatusAgendamento(item.id, "concluir")}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-transparent"
+                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-wine-200 px-2.5 py-1.5 text-xs font-semibold text-wine-700 transition hover:bg-wine-50 disabled:cursor-not-allowed disabled:border-stone-200 disabled:text-stone-300 disabled:hover:bg-transparent"
                                                             >
                                                                 {acaoEmAndamento === `${item.id}:concluir` ? (
                                                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -688,7 +688,7 @@ export function PainelProfissional() {
                                                                 type="button"
                                                                 disabled={item.status !== "AGENDADO" || emAndamento}
                                                                 onClick={() => alterarStatusAgendamento(item.id, "cancelar")}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-transparent"
+                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:border-stone-200 disabled:text-stone-300 disabled:hover:bg-transparent"
                                                             >
                                                                 {acaoEmAndamento === `${item.id}:cancelar` ? (
                                                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -713,8 +713,8 @@ export function PainelProfissional() {
             {abaAtiva === "bloqueios" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Bloqueios de agenda</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Bloqueios de agenda</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Bloqueie horários de compromissos pessoais, almoço ou folgas. Agendamentos nesses períodos
                             são recusados automaticamente.
                         </p>
@@ -723,8 +723,8 @@ export function PainelProfissional() {
                     <div className="grid gap-5 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
                         <form onSubmit={handleCriarBloqueio} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <Lock className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Novo bloqueio</h2>
+                                <Lock className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Novo bloqueio</h2>
                             </div>
 
                             <div>
@@ -775,13 +775,13 @@ export function PainelProfissional() {
 
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="text-sm font-semibold text-slate-800">Bloqueios ativos</h2>
+                                <h2 className="text-sm font-semibold text-stone-800">Bloqueios ativos</h2>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs text-slate-500">{bloqueios.length} registro(s)</span>
+                                    <span className="text-xs text-stone-500">{bloqueios.length} registro(s)</span>
                                     <button
                                         type="button"
                                         onClick={carregarBloqueios}
-                                        className="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                                        className="rounded-lg border border-stone-200 p-1.5 text-stone-500 transition hover:bg-stone-50 hover:text-wine-600"
                                         aria-label="Atualizar bloqueios"
                                     >
                                         <RefreshCw className="h-4 w-4" />
@@ -798,7 +798,7 @@ export function PainelProfissional() {
                                     descricao="Todos os horários de funcionamento estão disponíveis."
                                 />
                             ) : (
-                                <ul className="divide-y divide-slate-100">
+                                <ul className="divide-y divide-stone-100">
                                     {bloqueiosOrdenados.map((bloqueio) => {
                                         const ativo = new Date(bloqueio.dataHoraFim) >= new Date();
                                         return (
@@ -811,10 +811,10 @@ export function PainelProfissional() {
                                                         <Lock className="h-4 w-4" />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <p className="truncate text-sm font-medium text-slate-800">
+                                                        <p className="truncate text-sm font-medium text-stone-800">
                                                             {bloqueio.motivo}
                                                         </p>
-                                                        <p className="text-xs text-slate-500">
+                                                        <p className="text-xs text-stone-500">
                                                             {formatarDataHora(bloqueio.dataHoraInicio)} até{" "}
                                                             {formatarDataHora(bloqueio.dataHoraFim)}
                                                         </p>
@@ -851,8 +851,8 @@ export function PainelProfissional() {
             {abaAtiva === "financeiro" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Financeiro</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Financeiro</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Acompanhe o resultado por período e registre as despesas da clínica.
                         </p>
                     </div>
@@ -918,8 +918,8 @@ export function PainelProfissional() {
                     <div className="grid gap-5 xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
                         <form onSubmit={handleCriarDespesa} className={`${CLASSE_CARTAO} space-y-4`}>
                             <div className="flex items-center gap-2">
-                                <Banknote className="h-4 w-4 text-emerald-600" />
-                                <h2 className="text-sm font-semibold text-slate-800">Lançar despesa</h2>
+                                <Banknote className="h-4 w-4 text-wine-600" />
+                                <h2 className="text-sm font-semibold text-stone-800">Lançar despesa</h2>
                             </div>
 
                             <div>
@@ -992,11 +992,11 @@ export function PainelProfissional() {
 
                         <div className={CLASSE_CARTAO}>
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-sm font-semibold text-slate-800">Despesas registradas</h2>
+                                <h2 className="text-sm font-semibold text-stone-800">Despesas registradas</h2>
                                 <button
                                     type="button"
                                     onClick={carregarDespesas}
-                                    className="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                                    className="rounded-lg border border-stone-200 p-1.5 text-stone-500 transition hover:bg-stone-50 hover:text-wine-600"
                                     aria-label="Atualizar despesas"
                                 >
                                     <RefreshCw className="h-4 w-4" />
@@ -1015,17 +1015,17 @@ export function PainelProfissional() {
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
                                         <thead>
-                                            <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                                            <tr className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
                                                 <th className="px-3 py-3 font-semibold">Descrição</th>
                                                 <th className="px-3 py-3 font-semibold">Categoria</th>
                                                 <th className="px-3 py-3 font-semibold">Pagamento</th>
                                                 <th className="px-3 py-3 text-right font-semibold">Valor</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-100">
+                                        <tbody className="divide-y divide-stone-100">
                                             {despesasOrdenadas.map((despesa) => (
-                                                <tr key={despesa.id} className="transition hover:bg-slate-50/70">
-                                                    <td className="px-3 py-3 font-medium text-slate-800">
+                                                <tr key={despesa.id} className="transition hover:bg-stone-50/70">
+                                                    <td className="px-3 py-3 font-medium text-stone-800">
                                                         {despesa.descricao}
                                                     </td>
                                                     <td className="px-3 py-3">
@@ -1033,7 +1033,7 @@ export function PainelProfissional() {
                                                             {ROTULO_CATEGORIA_DESPESA[despesa.categoria] ?? despesa.categoria}
                                                         </Etiqueta>
                                                     </td>
-                                                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                                                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                                                         {formatarData(despesa.dataPagamento)}
                                                     </td>
                                                     <td className="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">

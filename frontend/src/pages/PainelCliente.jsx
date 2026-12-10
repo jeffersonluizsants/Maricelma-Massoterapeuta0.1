@@ -309,22 +309,22 @@ export function PainelCliente() {
 
             {abaAtiva === "inicio" && (
                 <section className="space-y-5">
-                    <div className={`${CLASSE_CARTAO} bg-gradient-to-br from-emerald-600 to-emerald-700 text-white`}>
+                    <div className={`${CLASSE_CARTAO} bg-gradient-to-br from-wine-600 to-wine-700 text-white`}>
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div className="flex items-center gap-4">
                                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-lg font-bold">
                                     {iniciais(perfil?.nome ?? user?.nome)}
                                 </div>
                                 <div>
-                                    <p className="text-sm text-emerald-100">Bem-vinda(o) de volta</p>
+                                    <p className="text-sm text-wine-100">Bem-vinda(o) de volta</p>
                                     <p className="text-xl font-bold">{perfil?.nome ?? user?.nome ?? "Cliente"}</p>
-                                    <p className="text-xs text-emerald-100">{perfil?.email ?? user?.email}</p>
+                                    <p className="text-xs text-wine-100">{perfil?.email ?? user?.email}</p>
                                 </div>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setAbaAtiva("agendar")}
-                                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+                                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-wine-700 transition hover:bg-wine-50"
                             >
                                 <CalendarPlus className="h-4 w-4" />
                                 Agendar sessão
@@ -363,7 +363,7 @@ export function PainelCliente() {
                             <div className="grid gap-5 lg:grid-cols-2">
                                 <div className={CLASSE_CARTAO}>
                                     <div className="mb-4 flex items-center justify-between">
-                                        <h2 className="text-sm font-semibold text-slate-800">Sua próxima sessão</h2>
+                                        <h2 className="text-sm font-semibold text-stone-800">Sua próxima sessão</h2>
                                         <Etiqueta tom="emerald">
                                             <Clock className="h-3 w-3" />
                                             {proxima ? "Confirmada" : "Livre"}
@@ -377,16 +377,16 @@ export function PainelCliente() {
                                             descricao="Escolha um serviço e reserve seu próximo horário."
                                         />
                                     ) : (
-                                        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                                            <p className="text-base font-semibold text-emerald-900">
+                                        <div className="rounded-xl border border-wine-200 bg-wine-50 p-4">
+                                            <p className="text-base font-semibold text-wine-900">
                                                 {proxima.servicoNome}
                                             </p>
-                                            <p className="mt-1 flex items-center gap-2 text-sm text-emerald-700">
+                                            <p className="mt-1 flex items-center gap-2 text-sm text-wine-700">
                                                 <CalendarDays className="h-4 w-4" />
                                                 {formatarDataHora(proxima.dataHora)}
                                             </p>
                                             {proxima.planoId && (
-                                                <p className="mt-1 text-xs text-emerald-600">
+                                                <p className="mt-1 text-xs text-wine-600">
                                                     Sessão vinculada ao pacote #{proxima.planoId}
                                                 </p>
                                             )}
@@ -409,7 +409,7 @@ export function PainelCliente() {
                                     <button
                                         type="button"
                                         onClick={() => setAbaAtiva("agendar")}
-                                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
+                                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-wine-700 transition hover:text-wine-800"
                                     >
                                         Agendar nova sessão
                                         <ChevronRight className="h-4 w-4" />
@@ -418,8 +418,8 @@ export function PainelCliente() {
 
                                 <div className={CLASSE_CARTAO}>
                                     <div className="mb-4 flex items-center justify-between">
-                                        <h2 className="text-sm font-semibold text-slate-800">Serviços disponíveis</h2>
-                                        <span className="text-xs text-slate-500">{servicos.length} opções</span>
+                                        <h2 className="text-sm font-semibold text-stone-800">Serviços disponíveis</h2>
+                                        <span className="text-xs text-stone-500">{servicos.length} opções</span>
                                     </div>
 
                                     {servicos.length === 0 ? (
@@ -429,18 +429,18 @@ export function PainelCliente() {
                                             {servicos.slice(0, 6).map((servico) => (
                                                 <li
                                                     key={servico.id}
-                                                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2.5"
+                                                    className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 px-3 py-2.5"
                                                 >
                                                     <div className="min-w-0">
-                                                        <p className="truncate text-sm font-medium text-slate-800">
+                                                        <p className="truncate text-sm font-medium text-stone-800">
                                                             {servico.nome}
                                                         </p>
-                                                        <p className="text-xs text-slate-500">
+                                                        <p className="text-xs text-stone-500">
                                                             {servico.duracaoMinutos} min
                                                             {servico.possuiPlano ? " · aceita pacote" : ""}
                                                         </p>
                                                     </div>
-                                                    <span className="shrink-0 text-sm font-semibold text-emerald-700">
+                                                    <span className="shrink-0 text-sm font-semibold text-wine-700">
                                                         {formatarMoeda(servico.valor)}
                                                     </span>
                                                 </li>
@@ -457,8 +457,8 @@ export function PainelCliente() {
             {abaAtiva === "agendar" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Agendar sessão</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Agendar sessão</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Escolha o serviço, informe o horário e confirme sua reserva.
                         </p>
                     </div>
@@ -528,28 +528,28 @@ export function PainelCliente() {
                                     }
                                     className={CLASSE_INPUT}
                                 />
-                                <p className="mt-1.5 text-xs text-slate-500">
+                                <p className="mt-1.5 text-xs text-stone-500">
                                     Atendimento de segunda a sexta das 08h às 18h e sábado das 08h às 12h.
                                 </p>
                             </div>
 
                             {valorEstimado && (
-                                <div className="rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+                                <div className="rounded-xl bg-wine-50 px-3 py-2 text-sm text-wine-700">
                                     Valor: <strong>{valorEstimado}</strong>
                                 </div>
                             )}
 
                             {horariosOcupados.length > 0 && (
-                                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
-                                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                <div className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5">
+                                    <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                                         Já agendado neste dia
                                     </p>
-                                    <ul className="mt-1.5 space-y-1 text-xs text-slate-600">
+                                    <ul className="mt-1.5 space-y-1 text-xs text-stone-600">
                                         {horariosOcupados.map((ocupado) => (
                                             <li key={ocupado.agendamentoId} className="flex items-center gap-1.5">
-                                                <Clock className="h-3.5 w-3.5 text-slate-400" />
+                                                <Clock className="h-3.5 w-3.5 text-stone-400" />
                                                 <span className="font-medium">{ocupado.servicoNome}</span>
-                                                <span className="text-slate-400">
+                                                <span className="text-stone-400">
                                                     ·{" "}
                                                     {new Date(ocupado.inicio).toLocaleTimeString("pt-BR", {
                                                         hour: "2-digit",
@@ -590,8 +590,8 @@ export function PainelCliente() {
 
                         <div className="space-y-4">
                             <div className={CLASSE_CARTAO}>
-                                <h2 className="text-sm font-semibold text-slate-800">Meus pacotes</h2>
-                                <p className="mb-3 text-xs text-slate-500">
+                                <h2 className="text-sm font-semibold text-stone-800">Meus pacotes</h2>
+                                <p className="mb-3 text-xs text-stone-500">
                                     Use as sessões do pacote para agendar sem custo adicional.
                                 </p>
 
@@ -604,12 +604,12 @@ export function PainelCliente() {
                                 ) : (
                                     <ul className="space-y-2">
                                         {planosAtivos.map((plano) => (
-                                            <li key={plano.id} className="rounded-xl border border-slate-200 p-3">
+                                            <li key={plano.id} className="rounded-xl border border-stone-200 p-3">
                                                 <div className="flex items-start justify-between gap-2">
-                                                    <p className="text-sm font-medium text-slate-800">{plano.servicoNome}</p>
+                                                    <p className="text-sm font-medium text-stone-800">{plano.servicoNome}</p>
                                                     <Etiqueta tom="emerald">{plano.sessoesRestantes} restante(s)</Etiqueta>
                                                 </div>
-                                                <p className="mt-1 text-xs text-slate-500">
+                                                <p className="mt-1 text-xs text-stone-500">
                                                     {plano.totalSessoes - plano.sessoesRestantes} de {plano.totalSessoes}{" "}
                                                     sessões usadas
                                                 </p>
@@ -620,18 +620,18 @@ export function PainelCliente() {
                             </div>
 
                             <div className={CLASSE_CARTAO}>
-                                <h2 className="text-sm font-semibold text-slate-800">Dados do cadastro</h2>
-                                <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                                <h2 className="text-sm font-semibold text-stone-800">Dados do cadastro</h2>
+                                <ul className="mt-3 space-y-2 text-sm text-stone-600">
                                     <li className="flex items-center gap-2">
-                                        <User className="h-4 w-4 text-slate-400" />
+                                        <User className="h-4 w-4 text-stone-400" />
                                         {perfil?.nome ?? user?.nome ?? "—"}
                                     </li>
                                     <li className="flex items-center gap-2">
-                                        <Mail className="h-4 w-4 text-slate-400" />
+                                        <Mail className="h-4 w-4 text-stone-400" />
                                         {perfil?.email ?? user?.email ?? "—"}
                                     </li>
                                     <li className="flex items-center gap-2">
-                                        <Phone className="h-4 w-4 text-slate-400" />
+                                        <Phone className="h-4 w-4 text-stone-400" />
                                         {perfil?.clienteId ? "Vinculado à clínica" : "Cadastro não vinculado"}
                                     </li>
                                 </ul>
@@ -645,8 +645,8 @@ export function PainelCliente() {
                 <section className="space-y-5">
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                         <div>
-                            <h1 className="text-xl font-bold text-slate-900">Meus agendamentos</h1>
-                            <p className="mt-1 text-sm text-slate-500">
+                            <h1 className="text-xl font-bold text-stone-900">Meus agendamentos</h1>
+                            <p className="mt-1 text-sm text-stone-500">
                                 Acompanhe suas sessões e cancele agendamentos futuros.
                             </p>
                         </div>
@@ -664,8 +664,8 @@ export function PainelCliente() {
                                 onClick={() => setFiltroHistorico(status)}
                                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                                     filtroHistorico === status
-                                        ? "bg-emerald-600 text-white shadow-sm"
-                                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                        ? "bg-wine-600 text-white shadow-sm"
+                                        : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
                                 }`}
                             >
                                 {status === "TODOS" ? "Todos" : ESTILO_STATUS_AGENDAMENTO[status].rotulo}
@@ -683,7 +683,7 @@ export function PainelCliente() {
                                 descricao="Agende sua primeira sessão na aba “Agendar sessão”."
                             />
                         ) : (
-                            <ul className="divide-y divide-slate-100">
+                            <ul className="divide-y divide-stone-100">
                                 {historicoFiltrado.map((item) => {
                                     const estilo =
                                         ESTILO_STATUS_AGENDAMENTO[item.status] ?? ESTILO_STATUS_AGENDAMENTO.AGENDADO;
@@ -693,14 +693,14 @@ export function PainelCliente() {
                                             className="flex flex-wrap items-center justify-between gap-3 py-4"
                                         >
                                             <div className="flex min-w-0 items-center gap-3">
-                                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-wine-50 text-wine-600">
                                                     <Sparkles className="h-5 w-5" />
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="truncate text-sm font-semibold text-slate-800">
+                                                    <p className="truncate text-sm font-semibold text-stone-800">
                                                         {item.servicoNome}
                                                     </p>
-                                                    <p className="text-xs text-slate-500">
+                                                    <p className="text-xs text-stone-500">
                                                         {formatarDataHora(item.dataHora)}
                                                         {item.planoId ? ` · pacote #${item.planoId}` : ""}
                                                     </p>
@@ -737,8 +737,8 @@ export function PainelCliente() {
             {abaAtiva === "pacotes" && (
                 <section className="space-y-5">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Meus pacotes de tratamento</h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <h1 className="text-xl font-bold text-stone-900">Meus pacotes de tratamento</h1>
+                        <p className="mt-1 text-sm text-stone-500">
                             Acompanhe o saldo de sessões de cada tratamento contratado.
                         </p>
                     </div>
@@ -767,10 +767,10 @@ export function PainelCliente() {
                                     <div key={plano.id} className={CLASSE_CARTAO}>
                                         <div className="flex items-start justify-between gap-3">
                                             <div>
-                                                <p className="text-base font-semibold text-slate-800">
+                                                <p className="text-base font-semibold text-stone-800">
                                                     {plano.servicoNome}
                                                 </p>
-                                                <p className="text-xs text-slate-500">
+                                                <p className="text-xs text-stone-500">
                                                     Iniciado em {formatarData(plano.dataInicio)}
                                                 </p>
                                             </div>
@@ -780,19 +780,19 @@ export function PainelCliente() {
                                         </div>
 
                                         <div className="mt-4">
-                                            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                                            <div className="h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
                                                 <div
                                                     className={`h-full rounded-full transition-all ${
-                                                        semSaldo ? "bg-red-400" : "bg-emerald-500"
+                                                        semSaldo ? "bg-red-400" : "bg-wine-500"
                                                     }`}
                                                     style={{ width: `${percentual}%` }}
                                                 />
                                             </div>
-                                            <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                                            <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
                                                 <span>
                                                     {usadas} de {plano.totalSessoes} sessão(ões) utilizada(s)
                                                 </span>
-                                                <span className="font-semibold text-slate-700">
+                                                <span className="font-semibold text-stone-700">
                                                     {formatarMoeda(plano.valorTotal)}
                                                 </span>
                                             </div>
@@ -809,7 +809,7 @@ export function PainelCliente() {
                                                     }));
                                                     setAbaAtiva("agendar");
                                                 }}
-                                                className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+                                                className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-wine-200 px-3 py-1.5 text-xs font-semibold text-wine-700 transition hover:bg-wine-50"
                                             >
                                                 <CalendarPlus className="h-3.5 w-3.5" />
                                                 Agendar com este pacote
