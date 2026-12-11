@@ -4,6 +4,16 @@ Sistema web completo para clínica de massoterapia, com três perfis de acesso.
 
 **Identidade visual:** vinho #7D3A50, rosa empoeirado #D9A0B5 e neutros quentes.
 
+## Documentação e documentos legais
+
+Os documentos comerciais e jurídicos estão em [`docs/`](docs/README.md):
+
+- [Termo de Uso](docs/TERMO-DE-USO.md)
+- [Política de Privacidade](docs/POLITICA-DE-PRIVACIDADE.md)
+- [Contrato de Licenciamento](docs/CONTRATO-DE-LICENCIAMENTO.md)
+- [Proposta Comercial](docs/PROPOSTA-COMERCIAL.md)
+- [Precificação e Custos](docs/PRECIFICACAO.md) *(interno)*
+
 ## Link de acesso
 
 **https://maricelma-massoterapia.vercel.app**
