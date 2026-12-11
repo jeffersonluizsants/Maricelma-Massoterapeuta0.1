@@ -116,7 +116,21 @@ suporte. Sem ela, o valor de R$ 800 cobriria apenas cerca de **7 meses** de infr
 
 ## 6. Condições
 
-- Pagamento por Pix, transferência ou boleto
+### Formas de pagamento
+
+| Forma | Acréscimo |
+|---|---|
+| **Pix**, transferência ou boleto | Sem acréscimo |
+| **Cartão de crédito à vista** (InfinitePay) | Taxa da operadora, informada antes da cobrança |
+| **Cartão de crédito parcelado** (InfinitePay) | Juros e taxas da operadora, informados antes da cobrança |
+
+> O valor líquido recebido permanece o desta proposta. Os encargos da maquininha
+> (taxa e juros do parcelamento) são **acrescidos ao valor pago pela CONTRATANTE**,
+> sempre informados antes da confirmação da transação.
+
+### Demais condições
+
+- Parcelamento disponível no cartão de crédito, com os juros da operadora
 - Mensalidade com vencimento todo dia [DIA]
 - Garantia de 90 dias para correção de falhas
 - Suporte em dias úteis, resposta em até 2 dias úteis

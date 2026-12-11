@@ -94,6 +94,7 @@ como receita recorrente previsível.
 | Risco | Proteção contratual |
 |---|---|
 | Cliente atrasa pagamento | Multa 2% + juros 1% a.m.; suspensão após 15 dias |
+| Cliente quer parcelar no cartão | Encargos da InfinitePay repassados (cláusulas 5.5 a 5.8); líquido recebido não muda |
 | Cliente pede funcionalidades sem parar | Escopo fechado + hora extra a R$ 150 |
 | Cliente sai após a entrega | Sinal não reembolsável; mensalidade do mês devida |
 | Consumo de nuvem explode | Repasse após aprovação prévia |

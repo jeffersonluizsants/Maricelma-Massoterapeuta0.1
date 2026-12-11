@@ -101,7 +101,24 @@ f) Até 2 (duas) horas mensais de pequenos ajustes (textos, valores, serviços, 
 5.4. Horas adicionais ou desenvolvimento de novas funcionalidades serão orçados
 previamente, ao valor de **R$ 150,00 por hora**.
 
-5.5. O atraso no pagamento implica multa de 2% e juros de 1% ao mês, além de suspensão
+5.5. **Formas de pagamento.** O pagamento poderá ser realizado por:
+
+a) Pix, transferência bancária ou boleto — **sem acréscimo**;
+b) Cartão de crédito, por meio da plataforma **InfinitePay** — sujeito ao acréscimo
+   das taxas e dos juros praticados pela operadora.
+
+5.6. No pagamento por cartão de crédito, o valor dos encargos da operadora será
+**acrescido ao total** e informado à CONTRATANTE antes da confirmação da transação.
+
+5.7. O parcelamento é facultado à CONTRATANTE, mas **não reduz** o valor devido ao
+CONTRATADO: os juros e as taxas da operadora correm por conta de quem optar por essa
+forma de pagamento.
+
+5.8. O valor líquido recebido pelo CONTRATADO corresponde exatamente ao preço ajustado
+nesta Cláusula. Eventual estorno, cancelamento ou contestação (chargeback) será tratado
+diretamente com a InfinitePay, nos termos contratuais da operadora.
+
+5.9. O atraso no pagamento implica multa de 2% e juros de 1% ao mês, além de suspensão
 do serviço após 15 dias de inadimplência.
 
 ## 6. Custos de terceiros
