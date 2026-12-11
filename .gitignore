@@ -32,3 +32,6 @@ coverage/
 
 .vercel
 .env*
+# Documentos gerados para entrega (PDF/ZIP)
+documentos-entrega/
+Maricelma-Documentos.zip
