@@ -8,11 +8,11 @@
         <version>4.1.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.example</groupId>
-    <artifactId>CodexisMusic</artifactId>
+    <groupId>com.maricelma</groupId>
+    <artifactId>maricelma-massoterapia</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name/>
-    <description/>
+    <name>Maricelma Ribeiro Massoterapeuta</name>
+    <description>Sistema de gestão e agendamento para clínica de massoterapia</description>
     <url/>
     <licenses>
         <license/>
